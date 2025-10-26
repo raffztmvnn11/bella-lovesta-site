@@ -1,0 +1,128 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #fce4ec; /* Warna latar belakang lembut */
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Sembunyikan jika ada elemen yang keluar dari viewport */
+}
+
+.container {
+    text-align: center;
+}
+
+/* --- Styling Teks Utama --- */
+.nama {
+    color: #e91e63; /* Warna pink cerah */
+    font-size: 3em;
+    margin-bottom: 40px;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    /* Animasi sederhana untuk teks */
+    animation: pulse 2s infinite alternate; 
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+/* --- Styling Hati (Contoh Dasar) --- */
+.heart-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 20px auto;
+}
+
+.heart {
+    width: 100px;
+    height: 100px;
+    background-color: #ff4081; /* Warna hati */
+    position: absolute;
+    transform: rotate(-45deg);
+    /* Animasi hati: bergerak dan membesar/mengecil */
+    animation: beat 1.5s infinite; 
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    background-color: #ff4081;
+    border-radius: 50%;
+    position: absolute;
+    width: 100px;
+    height: 100px;
+}
+
+.heart::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    right: -50px;
+}
+
+/* Keyframes untuk Animasi Hati */
+@keyframes beat {
+    0% { transform: scale(1) rotate(-45deg); }
+    50% { transform: scale(1.2) rotate(-45deg); }
+    100% { transform: scale(1) rotate(-45deg); }
+}
+
+
+/* --- Styling Bunga Mekar (Contoh Dasar) --- */
+.flower-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 30px auto;
+    /* Animasi bunga: mekar (skala dan rotasi) */
+    animation: bloom 3s infinite alternate;
+}
+
+.petal {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background: #ffcdd2; /* Warna kelopak */
+    border-radius: 30px;
+    top: 45px;
+    left: 30px;
+    transform-origin: 50% 50%; /* Titik putar di tengah */
+    opacity: 0.8;
+}
+
+/* Atur posisi dan rotasi awal kelopak */
+.petal-1 { transform: rotate(0deg); }
+.petal-2 { transform: rotate(45deg); }
+.petal-3 { transform: rotate(90deg); }
+.petal-4 { transform: rotate(135deg); }
+
+
+.center {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #ffeb3b; /* Warna tengah bunga */
+    border-radius: 50%;
+    top: 45px;
+    left: 45px;
+    z-index: 10;
+}
+
+/* Keyframes untuk Animasi Bunga Mekar */
+@keyframes bloom {
+    0% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+}
